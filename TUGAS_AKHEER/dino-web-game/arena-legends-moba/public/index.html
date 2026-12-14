@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Arena Legends - prototype game MOBA multiplayer.">
+  <title>Arena Legends - MOBA</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">MULTIPLAYER ARENA</p>
+        <h1>ARENA <span>LEGENDS</span></h1>
+      </div>
+      <div class="connection"><i id="statusDot"></i><span id="statusText">Belum terhubung</span></div>
+    </header>
+
+    <section class="panel lobby" id="lobby">
+      <div>
+        <h2>Masuk ke pertandingan</h2>
+        <p>Masukkan nama dan kode ruangan yang sama dengan temanmu.</p>
+      </div>
+      <div class="join-row">
+        <input id="nickname" maxlength="16" placeholder="Nama pemain" value="Pemain">
+        <input id="roomCode" maxlength="20" placeholder="Kode ruangan" value="ARENA-01">
+        <button id="joinButton">MASUK ARENA</button>
+      </div>
+      <small>Gunakan dua tab browser untuk mencoba multiplayer di satu perangkat.</small>
+    </section>
+
+    <section class="game-layout">
+      <div class="game-column">
+        <div class="game-heading">
+          <div><strong>THE THREE-LANE BATTLEFIELD</strong><small>WASD / tombol panah untuk bergerak</small></div>
+          <div class="team-legend"><span class="radiant-key">RADIANT</span><span class="dire-key">DIRE</span></div>
+        </div>
+        <canvas id="game" width="900" height="600" aria-label="Arena permainan MOBA"></canvas>
+        <div class="controls">
+          <span><kbd>W A S D</kbd> Gerak</span>
+          <span><kbd>SPACE</kbd> Serang lawan terdekat</span>
+          <span><kbd>R</kbd> Pulihkan hero jika HP habis</span>
+        </div>
+      </div>
+
+      <aside class="side-column">
+        <section class="panel">
+          <h3>STATUS HERO</h3>
+          <p id="heroName">Belum masuk pertandingan</p>
+          <div class="bar-label"><span>HEALTH</span><b id="hpText">—</b></div>
+          <div class="bar"><div id="hpBar"></div></div>
+          <p class="hint">Dekati lawan lalu tekan SPACE untuk menyerang.</p>
+        </section>
+        <section class="panel">
+          <h3>PEMAIN DI ARENA</h3>
+          <ul id="playerList"><li>Belum ada pemain.</li></ul>
+        </section>
+        <section class="panel">
+          <h3>LEADERBOARD</h3>
+          <ol id="leaderboard"><li>Belum ada data.</li></ol>
+        </section>
+      </aside>
+    </section>
+    <footer>Prototype edukasi MOBA • Karakter dan arena orisinal • Bukan produk resmi Dota 2</footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{
+	"$schema": "./node_modules/wrangler/config-schema.json",
+	"name": "arena-legends-moba",
+	"main": "src/index.js",
+	"compatibility_date": "2026-12-12",
+	"assets": {
+		"directory": "./public",
+		"binding": "ASSETS",
+		"run_worker_first": [
+			"/api/*",
+			"/ws/*"
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "DB",
+			"database_name": "arena-db",
+			"database_id": "GANTI_DENGAN_DATABASE_ID",
+			"migrations_dir": "migrations"
+		},
+		{
+			"binding": "arena_db",
+			"database_name": "arena-db",
+			"database_id": "d6a3a65c-8129-467e-b978-b6ecbe8a7263"
+		}
+	],
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "MATCH_ROOM",
+				"class_name": "MatchRoom"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": [
+				"MatchRoom"
+			]
+		}
+	]
+}
